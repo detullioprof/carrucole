@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulatore: Carrucola Semplice vs Paranco Semplice</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        /* Stile personalizzato per gli slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 9999px;
+            background: #cbd5e1;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #2563eb;
+            cursor: pointer;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #2563eb;
+            cursor: pointer;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
+        }
+        .svg-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Intestazione -->
+    <header class="bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-blue-600 text-white font-bold text-lg shadow-sm">F</span>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+                        Simulatore: Carrucola Semplice vs Paranco Semplice
+                    </h1>
+                </div>
+                <p class="text-sm text-slate-500 mt-1">
+                    Confronto dinamico di forze, bracci di leva, lunghezza della fune tirata e lavoro meccanico (in assenza di attrito, <em>g</em> = 9,81 m/s²).
+                </p>
+            </div>
+            <div class="flex items-center gap-2 self-start sm:self-center">
+                <button id="toggleUnitsBtn" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 transition">
+                    Mostra: N e kg
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Pannello di controllo superiore -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                
+                <!-- Controllo Massa / Peso -->
+                <div class="lg:col-span-4 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label for="massSlider" class="text-sm font-semibold text-slate-700">Massa del carico (m)</label>
+                        <div class="flex items-center gap-1.5">
+                            <input type="number" id="massInput" min="10" max="200" step="1" value="60"
+                                   class="w-20 px-2.5 py-1 text-right text-sm font-bold text-blue-700 bg-blue-50 border border-blue-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <span class="text-sm font-semibold text-slate-600">kg</span>
+                        </div>
+                    </div>
+                    <input type="range" id="massSlider" min="10" max="200" step="1" value="60" class="w-full">
+                    <div class="flex justify-between text-xs text-slate-400">
+                        <span>10 kg</span>
+                        <span id="weightForceBadge" class="font-semibold text-slate-600">Peso F<sub>r</sub> = 588,6 N</span>
+                        <span>200 kg</span>
+                    </div>
+                </div>
+
+                <!-- Controllo Altezza di sollevamento -->
+                <div class="lg:col-span-4 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label for="heightSlider" class="text-sm font-semibold text-slate-700">Altezza di sollevamento (h)</label>
+                        <span id="heightValueDisplay" class="px-2.5 py-1 text-sm font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg">
+                            0,00 m
+                        </span>
+                    </div>
+                    <input type="range" id="heightSlider" min="0" max="3" step="0.01" value="0" class="w-full">
+                    <div class="flex justify-between text-xs text-slate-400">
+                        <span>0 m (terra)</span>
+                        <span>1,5 m</span>
+                        <span>3 m (max)</span>
+                    </div>
+                </div>
+
+                <!-- Pulsanti Azione -->
+                <div class="lg:col-span-4 flex flex-wrap sm:flex-nowrap items-center justify-end gap-3">
+                    <button id="animateBtn" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                        <svg id="animateIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+                        </svg>
+                        <span id="animateBtnText">Solleva</span>
+                    </button>
+                    <button id="resetBtn" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-semibold text-sm border border-slate-300 transition flex items-center justify-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        Reset
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Area di Simulazione Grafica affiancata -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+            <!-- COLONNA SINISTRA: Carrucola Semplice (Fissa) -->
+            <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Carrucola Semplice (Fissa)</h2>
+                        <p class="text-xs text-slate-500 font-medium">Leva di 1° genere &bull; Fulcro F al centro della ruota</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700 whitespace-nowrap">
+                        V = 1 &bull; Indifferente
+                    </span>
+                </div>
+
+                <!-- SVG Carrucola Fissa -->
+                <div class="svg-container bg-gradient-to-b from-slate-50 to-white p-3 sm:p-4 border-b border-slate-100">
+                    <svg id="svgFixed" viewBox="0 0 460 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <!-- Tratteggio soffitto -->
+                            <pattern id="hatchPattern" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                                <line x1="0" y1="0" x2="0" y2="10" stroke="#94a3b8" stroke-width="2" />
+                            </pattern>
+                            <!-- Freccia Blu (Forza motrice) -->
+                            <marker id="arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+                            </marker>
+                            <!-- Freccia Rossa (Forza resistente) -->
+                            <marker id="arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+                            </marker>
+                            <!-- Freccia Ambra (Quota) -->
+                            <marker id="arrowAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+                            </marker>
+                        </defs>
+
+                        <!-- Soffitto -->
+                        <rect x="30" y="10" width="400" height="20" fill="url(#hatchPattern)" rx="3"/>
+                        <line x1="30" y1="30" x2="430" y2="30" stroke="#475569" stroke-width="3"/>
+
+                        <!-- Linea del pavimento (riferimento h = 0) -->
+                        <line x1="40" y1="365" x2="420" y2="365" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6,4"/>
+                        <text x="45" y="382" font-size="11" fill="#64748b" font-weight="600">Livello suolo (h = 0 m)</text>
+
+                        <!-- Supporto fisso carrucola -->
+                        <path d="M 218 30 L 242 30 L 234 95 L 226 95 Z" fill="#64748b" stroke="#334155" stroke-width="1.5"/>
+
+                        <!-- Fune (sinistra: verso il carico; destra: verso la mano) -->
+                        <line id="fixedRopeLeft" x1="194" y1="95" x2="194" y2="280" stroke="#b45309" stroke-width="4.5" stroke-linecap="round"/>
+                        <line id="fixedRopeRight" x1="266" y1="95" x2="266" y2="175" stroke="#b45309" stroke-width="4.5" stroke-linecap="round"/>
+                        <!-- Arco fune sopra la carrucola -->
+                        <path d="M 194 95 A 36 36 0 0 1 266 95" fill="none" stroke="#b45309" stroke-width="4.5"/>
+
+                        <!-- Ruota girevole -->
+                        <g id="fixedWheelGroup" transform="translate(230, 95)">
+                            <circle cx="0" cy="0" r="36" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>
+                            <circle cx="0" cy="0" r="28" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+                            <!-- Raggi -->
+                            <line x1="-28" y1="0" x2="28" y2="0" stroke="#64748b" stroke-width="2.5"/>
+                            <line x1="0" y1="-28" x2="0" y2="28" stroke="#64748b" stroke-width="2.5"/>
+                            <line x1="-20" y1="-20" x2="20" y2="20" stroke="#94a3b8" stroke-width="1.5"/>
+                            <line x1="20" y1="-20" x2="-20" y2="20" stroke="#94a3b8" stroke-width="1.5"/>
+                            <!-- Perno centrale (Fulcro) -->
+                            <circle cx="0" cy="0" r="6" fill="#334155"/>
+                        </g>
+
+                        <!-- Indicazione visiva dei bracci (b_r = R, b_m = R) -->
+                        <g id="fixedArms">
+                            <line x1="194" y1="95" x2="230" y2="95" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="3,2"/>
+                            <line x1="230" y1="95" x2="266" y2="95" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="3,2"/>
+                            <circle cx="230" cy="95" r="4" fill="#0f172a"/>
+                            <text x="195" y="83" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">bᵣ = R</text>
+                            <text x="265" y="83" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">bₘ = R</text>
+                            <text x="230" y="55" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="0.85">Fulcro F</text>
+                        </g>
+
+                        <!-- Carico (si sposta in base ad h) -->
+                        <g id="fixedLoadGroup" transform="translate(194, 280)">
+                            <!-- Gancio -->
+                            <path d="M 0 0 L 0 12" stroke="#475569" stroke-width="3"/>
+                            <!-- Cassa peso -->
+                            <rect x="-32" y="12" width="64" height="54" rx="6" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/>
+                            <rect x="-24" y="18" width="48" height="42" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+                            <text id="fixedLoadLabelMain" x="0" y="38" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">60 kg</text>
+                            <text id="fixedLoadLabelSub" x="0" y="53" font-size="10.5" font-weight="600" fill="#dc2626" text-anchor="middle">588,6 N</text>
+                        </g>
+
+                        <!-- Vettore F_r (Forza resistente verso il basso) -->
+                        <g id="fixedFrVector">
+                            <line id="fixedFrLine" x1="150" y1="305" x2="150" y2="355" stroke="#dc2626" stroke-width="3.5" marker-end="url(#arrowRed)"/>
+                            <text id="fixedFrText" x="142" y="328" font-size="12" font-weight="800" fill="#dc2626" text-anchor="end">Fᵣ</text>
+                        </g>
+
+                        <!-- Impugnatura e Vettore F_m (Forza motrice verso il basso) -->
+                        <g id="fixedEffortGroup" transform="translate(266, 175)">
+                            <!-- Anello / Mano -->
+                            <circle cx="0" cy="0" r="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+                            <circle cx="0" cy="0" r="3" fill="#2563eb"/>
+                            <!-- Vettore F_m -->
+                            <line x1="0" y1="10" x2="0" y2="58" stroke="#2563eb" stroke-width="3.5" marker-end="url(#arrowBlue)"/>
+                            <text id="fixedFmText" x="12" y="38" font-size="12" font-weight="800" fill="#2563eb">Fₘ</text>
+                        </g>
+
+                        <!-- Indicatore altezza sollevata h -->
+                        <g id="fixedHeightGuide" opacity="0">
+                            <line x1="115" y1="365" x2="115" y2="365" stroke="#d97706" stroke-width="2" marker-start="url(#arrowAmber)" marker-end="url(#arrowAmber)"/>
+                            <text id="fixedHeightText" x="108" y="350" font-size="11" font-weight="700" fill="#d97706" text-anchor="end">h = 0 m</text>
+                        </g>
+
+                        <!-- Indicatore fune tirata L -->
+                        <g id="fixedPullGuide" opacity="0">
+                            <line x1="315" y1="175" x2="315" y2="175" stroke="#2563eb" stroke-width="2" stroke-dasharray="3,2"/>
+                            <line x1="322" y1="175" x2="322" y2="175" stroke="#2563eb" stroke-width="2" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
+                            <text id="fixedPullText" x="330" y="175" font-size="11" font-weight="700" fill="#2563eb">L = 0 m</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Scheda dati Carrucola Fissa -->
+                <div class="p-5 grid grid-cols-2 gap-3 text-sm bg-white flex-1">
+                    <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100">
+                        <div class="text-xs font-medium text-blue-700">Forza motrice (F<sub>m</sub> = F<sub>r</sub>)</div>
+                        <div id="fixedFmCard" class="text-base font-extrabold text-blue-900 mt-0.5">588,6 N</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="text-xs font-medium text-slate-600">Vantaggio meccanico</div>
+                        <div class="text-base font-extrabold text-slate-900 mt-0.5">V = 1 <span class="text-xs font-semibold text-slate-500">(Indiff.)</span></div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-amber-50/60 border border-amber-100">
+                        <div class="text-xs font-medium text-amber-800">Fune da tirare (L = h)</div>
+                        <div id="fixedRopeCard" class="text-base font-extrabold text-amber-900 mt-0.5">0,00 m</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-100">
+                        <div class="text-xs font-medium text-emerald-800">Lavoro speso (W = F<sub>r</sub> &middot; h)</div>
+                        <div id="fixedWorkCard" class="text-base font-extrabold text-emerald-900 mt-0.5">0 J</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- COLONNA DESTRA: Paranco Semplice (1 Fissa + 1 Mobile) -->
+            <article class="bg-white rounded-2xl border border-blue-200 shadow-sm overflow-hidden flex flex-col">
+                <div class="px-5 py-4 bg-blue-50/60 border-b border-blue-100 flex items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Paranco Semplice</h2>
+                        <p class="text-xs text-slate-600 font-medium">1 Fissa + 1 Mobile (Leva di 2° genere)</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200 whitespace-nowrap">
+                        V = 2 &bull; Vantaggiosa
+                    </span>
+                </div>
+
+                <!-- SVG Paranco Semplice -->
+                <div class="svg-container bg-gradient-to-b from-slate-50 to-white p-3 sm:p-4 border-b border-slate-100">
+                    <svg id="svgBlock" viewBox="0 0 460 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Soffitto -->
+                        <rect x="30" y="10" width="400" height="20" fill="url(#hatchPattern)" rx="3"/>
+                        <line x1="30" y1="30" x2="430" y2="30" stroke="#475569" stroke-width="3"/>
+
+                        <!-- Linea del pavimento (riferimento h = 0) -->
+                        <line x1="40" y1="365" x2="420" y2="365" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6,4"/>
+                        <text x="45" y="382" font-size="11" fill="#64748b" font-weight="600">Livello suolo (h = 0 m)</text>
+
+                        <!-- Ancoraggio fune fissa al soffitto -->
+                        <circle cx="136" cy="30" r="5" fill="#334155"/>
+                        <rect x="128" y="26" width="16" height="8" rx="2" fill="#475569"/>
+
+                        <!-- Supporto carrucola fissa superiore -->
+                        <path d="M 218 30 L 242 30 L 234 95 L 226 95 Z" fill="#64748b" stroke="#334155" stroke-width="1.5"/>
+
+                        <!-- Fune 1: dal soffitto (136, 30) scende al bordo sinistro della carrucola mobile (136, yMobile) -->
+                        <line id="blockRope1" x1="136" y1="30" x2="136" y2="255" stroke="#b45309" stroke-width="4.5" stroke-linecap="round"/>
+
+                        <!-- Fune 2: dal bordo destro della carrucola mobile (198, yMobile) sale al bordo sinistro della carrucola fissa (198, 95) -->
+                        <line id="blockRope2" x1="198" y1="255" x2="198" y2="95" stroke="#b45309" stroke-width="4.5" stroke-linecap="round"/>
+
+                        <!-- Fune 3 (lato motrice): dal bordo destro della carrucola fissa (262, 95) scende alla mano (262, yHand) -->
+                        <line id="blockRope3" x1="262" y1="95" x2="262" y2="145" stroke="#b45309" stroke-width="4.5" stroke-linecap="round"/>
+
+                        <!-- Arco fune sopra carrucola fissa -->
+                        <path d="M 198 95 A 32 32 0 0 1 262 95" fill="none" stroke="#b45309" stroke-width="4.5"/>
+
+                        <!-- Ruota fissa superiore (ruota!) -->
+                        <g id="blockFixedWheelGroup" transform="translate(230, 95)">
+                            <circle cx="0" cy="0" r="32" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>
+                            <circle cx="0" cy="0" r="24" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+                            <line x1="-24" y1="0" x2="24" y2="0" stroke="#64748b" stroke-width="2.5"/>
+                            <line x1="0" y1="-24" x2="0" y2="24" stroke="#64748b" stroke-width="2.5"/>
+                            <circle cx="0" cy="0" r="5" fill="#334155"/>
+                        </g>
+
+                        <!-- Gruppo Mobile (carrucola mobile + arco fune sotto + staffa + carico) -->
+                        <g id="blockMobileAssembly" transform="translate(0, 0)">
+                            <!-- Arco fune sotto carrucola mobile -->
+                            <path id="blockMobileArc" d="M 136 255 A 31 31 0 0 0 198 255" fill="none" stroke="#b45309" stroke-width="4.5"/>
+
+                            <!-- Ruota mobile girevole -->
+                            <g id="blockMobileWheelGroup" transform="translate(167, 255)">
+                                <circle cx="0" cy="0" r="31" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+                                <circle cx="0" cy="0" r="23" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+                                <line x1="-23" y1="0" x2="23" y2="0" stroke="#92400e" stroke-width="2.5"/>
+                                <line x1="0" y1="-23" x2="0" y2="23" stroke="#92400e" stroke-width="2.5"/>
+                                <circle cx="0" cy="0" r="5" fill="#78350f"/>
+                            </g>
+
+                            <!-- Staffa di sostegno del carico -->
+                            <line x1="167" y1="255" x2="167" y2="299" stroke="#334155" stroke-width="4"/>
+
+                            <!-- Indicazione visiva dei bracci sulla carrucola mobile (b_r = R, b_m = 2R) -->
+                            <g id="blockArms">
+                                <line x1="136" y1="255" x2="198" y2="255" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="3,2"/>
+                                <circle cx="136" cy="255" r="4" fill="#0f172a"/>
+                                <text x="128" y="259" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="end">F</text>
+                                <text x="167" y="218" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">bᵣ = R</text>
+                                <text x="167" y="205" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">bₘ = 2R</text>
+                            </g>
+
+                            <!-- Carico -->
+                            <g transform="translate(167, 299)">
+                                <rect x="-32" y="0" width="64" height="54" rx="6" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/>
+                                <rect x="-24" y="6" width="48" height="42" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+                                <text id="blockLoadLabelMain" x="0" y="26" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">60 kg</text>
+                                <text id="blockLoadLabelSub" x="0" y="41" font-size="10.5" font-weight="600" fill="#dc2626" text-anchor="middle">588,6 N</text>
+                            </g>
+                        </g>
+
+                        <!-- Vettore F_r (Forza resistente verso il basso) -->
+                        <g id="blockFrVector">
+                            <line id="blockFrLine" x1="123" y1="305" x2="123" y2="355" stroke="#dc2626" stroke-width="3.5" marker-end="url(#arrowRed)"/>
+                            <text id="blockFrText" x="115" y="328" font-size="12" font-weight="800" fill="#dc2626" text-anchor="end">Fᵣ</text>
+                        </g>
+
+                        <!-- Impugnatura e Vettore F_m (Forza motrice DIMEZZATA) -->
+                        <g id="blockEffortGroup" transform="translate(262, 145)">
+                            <circle cx="0" cy="0" r="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+                            <circle cx="0" cy="0" r="3" fill="#2563eb"/>
+                            <!-- Freccia più corta della metà rispetto alla carrucola fissa! -->
+                            <line x1="0" y1="10" x2="0" y2="36" stroke="#2563eb" stroke-width="3.5" marker-end="url(#arrowBlue)"/>
+                            <text id="blockFmText" x="12" y="28" font-size="12" font-weight="800" fill="#2563eb">Fₘ = Fᵣ/2</text>
+                        </g>
+
+                        <!-- Indicatore altezza sollevata h -->
+                        <g id="blockHeightGuide" opacity="0">
+                            <line x1="88" y1="365" x2="88" y2="365" stroke="#d97706" stroke-width="2" marker-start="url(#arrowAmber)" marker-end="url(#arrowAmber)"/>
+                            <text id="blockHeightText" x="82" y="350" font-size="11" font-weight="700" fill="#d97706" text-anchor="end">h = 0 m</text>
+                        </g>
+
+                        <!-- Indicatore fune tirata L = 2h -->
+                        <g id="blockPullGuide" opacity="0">
+                            <line x1="335" y1="145" x2="335" y2="145" stroke="#2563eb" stroke-width="2" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
+                            <text id="blockPullText" x="343" y="145" font-size="11" font-weight="700" fill="#2563eb">L = 0 m</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Scheda dati Paranco Semplice -->
+                <div class="p-5 grid grid-cols-2 gap-3 text-sm bg-white flex-1">
+                    <div class="p-3 rounded-xl bg-blue-50 border border-blue-200">
+                        <div class="text-xs font-medium text-blue-700">Forza motrice (F<sub>m</sub> = F<sub>r</sub> / 2)</div>
+                        <div id="blockFmCard" class="text-base font-extrabold text-blue-900 mt-0.5">294,3 N</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                        <div class="text-xs font-medium text-amber-800">Vantaggio meccanico</div>
+                        <div class="text-base font-extrabold text-amber-900 mt-0.5">V = 2 <span class="text-xs font-semibold text-amber-700">(Vantaggiosa)</span></div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-amber-50/60 border border-amber-100">
+                        <div class="text-xs font-medium text-amber-800">Fune da tirare (L = 2 &middot; h)</div>
+                        <div id="blockRopeCard" class="text-base font-extrabold text-amber-900 mt-0.5">0,00 m</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-100">
+                        <div class="text-xs font-medium text-emerald-800">Lavoro speso (W = F<sub>r</sub> &middot; h)</div>
+                        <div id="blockWorkCard" class="text-base font-extrabold text-emerald-900 mt-0.5">0 J</div>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- Sezione di confronto rapido dinamico -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                Confronto rapido in tempo reale
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Risparmio di forza -->
+                <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200">
+                    <div class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">Risparmio di forza</div>
+                    <p id="summaryForceText" class="text-sm text-slate-800 leading-relaxed">
+                        Con il paranco risparmi <strong class="text-blue-900">294,3 N (30,0 kg)</strong> di sforzo rispetto alla carrucola fissa.
+                    </p>
+                </div>
+                <!-- Compromesso sulla corda -->
+                <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+                    <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">Prezzo in lunghezza fune</div>
+                    <p id="summaryRopeText" class="text-sm text-slate-800 leading-relaxed">
+                        Muovi il cursore dell'altezza per vedere quanta fune in più devi tirare con il paranco.
+                    </p>
+                </div>
+                <!-- Conservazione del lavoro -->
+                <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">Conservazione del lavoro</div>
+                    <p id="summaryWorkText" class="text-sm text-slate-800 leading-relaxed">
+                        In assenza di attrito, il lavoro speso è identico in entrambi i sistemi: <strong class="text-emerald-900">0 J</strong>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-8 text-center text-xs text-slate-400">
+        Simulatore didattico interattivo &bull; Fisica delle macchine semplici (g = 9,81 m/s², funi inestensibili e prive di attrito)
+    </footer>
+
+    <script>
+        (function() {
+            const G = 9.81;
+
+            // Stato della simulazione
+            const state = {
+                mass: 60,        // kg
+                height: 0,       // m (0 -> 3)
+                showBothUnits: true,
+                isAnimating: false,
+                animDirection: 1 // 1 = solleva, -1 = abbassa
+            };
+
+            let animFrameId = null;
+            let lastTime = 0;
+
+            // Riferimenti DOM - Controlli
+            const massSlider = document.getElementById('massSlider');
+            const massInput = document.getElementById('massInput');
+            const heightSlider = document.getElementById('heightSlider');
+            const heightValueDisplay = document.getElementById('heightValueDisplay');
+            const weightForceBadge = document.getElementById('weightForceBadge');
+            const animateBtn = document.getElementById('animateBtn');
+            const animateBtnText = document.getElementById('animateBtnText');
+            const animateIcon = document.getElementById('animateIcon');
+            const resetBtn = document.getElementById('resetBtn');
+            const toggleUnitsBtn = document.getElementById('toggleUnitsBtn');
+
+            // Riferimenti DOM - Carrucola Fissa SVG
+            const fixedRopeLeft = document.getElementById('fixedRopeLeft');
+            const fixedRopeRight = document.getElementById('fixedRopeRight');
+            const fixedWheelGroup = document.getElementById('fixedWheelGroup');
+            const fixedLoadGroup = document.getElementById('fixedLoadGroup');
+            const fixedLoadLabelMain = document.getElementById('fixedLoadLabelMain');
+            const fixedLoadLabelSub = document.getElementById('fixedLoadLabelSub');
+            const fixedFrLine = document.getElementById('fixedFrLine');
+            const fixedFrText = document.getElementById('fixedFrText');
+            const fixedEffortGroup = document.getElementById('fixedEffortGroup');
+            const fixedHeightGuide = document.getElementById('fixedHeightGuide');
+            const fixedHeightText = document.getElementById('fixedHeightText');
+            const fixedPullGuide = document.getElementById('fixedPullGuide');
+            const fixedPullText = document.getElementById('fixedPullText');
+
+            // Riferimenti DOM - Paranco Semplice SVG
+            const blockRope1 = document.getElementById('blockRope1');
+            const blockRope2 = document.getElementById('blockRope2');
+            const blockRope3 = document.getElementById('blockRope3');
+            const blockFixedWheelGroup = document.getElementById('blockFixedWheelGroup');
+            const blockMobileArc = document.getElementById('blockMobileArc');
+            const blockMobileWheelGroup = document.getElementById('blockMobileWheelGroup');
+            const blockMobileAssembly = document.getElementById('blockMobileAssembly');
+            const blockLoadLabelMain = document.getElementById('blockLoadLabelMain');
+            const blockLoadLabelSub = document.getElementById('blockLoadLabelSub');
+            const blockFrLine = document.getElementById('blockFrLine');
+            const blockFrText = document.getElementById('blockFrText');
+            const blockEffortGroup = document.getElementById('blockEffortGroup');
+            const blockHeightGuide = document.getElementById('blockHeightGuide');
+            const blockHeightText = document.getElementById('blockHeightText');
+            const blockPullGuide = document.getElementById('blockPullGuide');
+            const blockPullText = document.getElementById('blockPullText');
+
+            // Riferimenti DOM - Schede dati e Riepilogo
+            const fixedFmCard = document.getElementById('fixedFmCard');
+            const fixedRopeCard = document.getElementById('fixedRopeCard');
+            const fixedWorkCard = document.getElementById('fixedWorkCard');
+            const blockFmCard = document.getElementById('blockFmCard');
+            const blockRopeCard = document.getElementById('blockRopeCard');
+            const blockWorkCard = document.getElementById('blockWorkCard');
+
+            const summaryForceText = document.getElementById('summaryForceText');
+            const summaryRopeText = document.getElementById('summaryRopeText');
+            const summaryWorkText = document.getElementById('summaryWorkText');
+
+            // Formattazione numeri in italiano
+            function fmt(num, decimals = 1) {
+                return num.toLocaleString('it-IT', {
+                    minimumFractionDigits: decimals,
+                    maximumFractionDigits: decimals
+                });
+            }
+
+            // Formattazione forza in base alla preferenza unità
+            function fmtForce(newtons, kgEq) {
+                if (state.showBothUnits) {
+                    return `${fmt(newtons, 1)} N (${fmt(kgEq, 1)} kg)`;
+                }
+                return `${fmt(newtons, 1)} N`;
+            }
+
+            // Aggiorna l'intera interfaccia e gli SVG
+            function render() {
+                const m = state.mass;
+                const h = state.height;
+                const Fr = m * G;
+                const FmFixed = Fr;
+                const FmBlock = Fr / 2;
+                const LFixed = h;
+                const LBlock = 2 * h;
+                const work = Fr * h;
+
+                // Aggiorna label badge controlli
+                weightForceBadge.innerHTML = `Peso F<sub>r</sub> = ${fmt(Fr, 1)} N`;
+                heightValueDisplay.textContent = `${fmt(h, 2)} m`;
+
+                // Aggiorna label carichi negli SVG
+                fixedLoadLabelMain.textContent = `${m} kg`;
+                fixedLoadLabelSub.textContent = `${fmt(Fr, 1)} N`;
+                blockLoadLabelMain.textContent = `${m} kg`;
+                blockLoadLabelSub.textContent = `${fmt(Fr, 1)} N`;
+
+                // Aggiorna schede dati
+                fixedFmCard.textContent = fmtForce(FmFixed, m);
+                fixedRopeCard.textContent = `${fmt(LFixed, 2)} m`;
+                fixedWorkCard.textContent = `${fmt(work, 0)} J`;
+
+                blockFmCard.textContent = fmtForce(FmBlock, m / 2);
+                blockRopeCard.textContent = `${fmt(LBlock, 2)} m`;
+                blockWorkCard.textContent = `${fmt(work, 0)} J`;
+
+                // --- GEOMETRIA CARRUCOLA FISSA ---
+                // Escursione massima visiva del carico: 120 px (da 0m a 3m -> 40 px/m)
+                const pxPerMeter = 40;
+                const dy = h * pxPerMeter;
+
+                // Carrucola fissa: posizione base carico Y = 299 (fondo cassa = 299 + 66 = 365 suolo)
+                const fixedLoadTopY = 299 - 12 - dy; // Il gruppo include il gancio da 0 a 12
+                fixedLoadGroup.setAttribute('transform', `translate(194, ${fixedLoadTopY})`);
+                fixedRopeLeft.setAttribute('y2', fixedLoadTopY);
+
+                // Mano destra: scende di dy
+                const fixedHandY = 175 + dy;
+                fixedRopeRight.setAttribute('y2', fixedHandY);
+                fixedEffortGroup.setAttribute('transform', `translate(266, ${fixedHandY})`);
+
+                // Rotazione ruota fissa (raggio 36 px)
+                const fixedAngleDeg = (dy / 36) * (180 / Math.PI);
+                fixedWheelGroup.setAttribute('transform', `translate(230, 95) rotate(${fixedAngleDeg})`);
+
+                // Vettore F_r sul carico fisso
+                fixedFrLine.setAttribute('y1', fixedLoadTopY + 18);
+                fixedFrLine.setAttribute('y2', fixedLoadTopY + 62);
+                fixedFrText.setAttribute('y', fixedLoadTopY + 42);
+
+                // Guida altezza h (carrucola fissa)
+                if (h > 0.05) {
+                    const guideLine = fixedHeightGuide.querySelector('line');
+                    const currentBottom = 365 - dy;
+                    guideLine.setAttribute('y1', 365);
+                    guideLine.setAttribute('y2', currentBottom);
+                    fixedHeightText.setAttribute('y', (365 + currentBottom) / 2 + 4);
+                    fixedHeightText.textContent = `h = ${fmt(h, 2)} m`;
+                    fixedHeightGuide.setAttribute('opacity', '1');
+
+                    const pLines = fixedPullGuide.querySelectorAll('line');
+                    pLines[1].setAttribute('y1', 175);
+                    pLines[1].setAttribute('y2', fixedHandY);
+                    fixedPullText.setAttribute('y', (175 + fixedHandY) / 2 + 4);
+                    fixedPullText.textContent = `L = ${fmt(LFixed, 2)} m`;
+                    fixedPullGuide.setAttribute('opacity', '1');
+                } else {
+                    fixedHeightGuide.setAttribute('opacity', '0');
+                    fixedPullGuide.setAttribute('opacity', '0');
+                }
+
+                // --- GEOMETRIA PARANCO SEMPLICE ---
+                // Carrucola mobile sale di dy (da 0 a 120 px)
+                const mobileShiftY = -dy;
+                blockMobileAssembly.setAttribute('transform', `translate(0, ${mobileShiftY})`);
+
+                const currentMobileCenterY = 255 + mobileShiftY;
+                blockRope1.setAttribute('y2', currentMobileCenterY);
+                blockRope2.setAttribute('y1', currentMobileCenterY);
+
+                // Mano lato motrice scende di 2 * dy!
+                // Per farla stare sempre dentro il viewBox, partiamo da Y=135 e usiamo una scala leggermente compatta per l'estremità se serve
+                const blockHandY = 145 + (1.85 * dy); // 145 + 1.85*120 = 367 (vicino al limite, perfetto visivamente!)
+                // Più precisamente manteniamo 2*dy ma con base 125 e max 365:
+                const handBaseY = 125;
+                const clampedHandY = handBaseY + (2 * dy);
+                blockRope3.setAttribute('y2', clampedHandY);
+                blockEffortGroup.setAttribute('transform', `translate(262, ${clampedHandY})`);
+
+                // Rotazione ruota mobile (raggio 31 px) -> gira per effetto dello spostamento relativo
+                const mobileAngleDeg = (dy / 31) * (180 / Math.PI);
+                blockMobileWheelGroup.setAttribute('transform', `translate(167, 255) rotate(${mobileAngleDeg})`);
+
+                // Rotazione ruota fissa superiore nel paranco (scorre 2*dy di fune!)
+                const blockFixedAngleDeg = ((2 * dy) / 32) * (180 / Math.PI);
+                blockFixedWheelGroup.setAttribute('transform', `translate(230, 95) rotate(${blockFixedAngleDeg})`);
+
+                // Vettore F_r sul carico del paranco
+                const blockLoadTopY = 299 + mobileShiftY;
+                blockFrLine.setAttribute('y1', blockLoadTopY + 8);
+                blockFrLine.setAttribute('y2', blockLoadTopY + 52);
+                blockFrText.setAttribute('y', blockLoadTopY + 32);
+
+                // Guida altezza h (paranco)
+                if (h > 0.05) {
+                    const guideLine = blockHeightGuide.querySelector('line');
+                    const currentBottom = 365 - dy;
+                    guideLine.setAttribute('y1', 365);
+                    guideLine.setAttribute('y2', currentBottom);
+                    blockHeightText.setAttribute('y', (365 + currentBottom) / 2 + 4);
+                    blockHeightText.textContent = `h = ${fmt(h, 2)} m`;
+                    blockHeightGuide.setAttribute('opacity', '1');
+
+                    const pLine = blockPullGuide.querySelector('line');
+                    pLine.setAttribute('y1', handBaseY);
+                    pLine.setAttribute('y2', clampedHandY);
+                    blockPullText.setAttribute('y', (handBaseY + clampedHandY) / 2 + 4);
+                    blockPullText.textContent = `L = ${fmt(LBlock, 2)} m`;
+                    blockPullGuide.setAttribute('opacity', '1');
+                } else {
+                    blockHeightGuide.setAttribute('opacity', '0');
+                    blockPullGuide.setAttribute('opacity', '0');
+                }
+
+                // --- RIEPILOGO COMPARATIVO ---
+                const savedForce = Fr - FmBlock;
+                const savedKg = m / 2;
+                const extraRope = LBlock - LFixed;
+
+                summaryForceText.innerHTML = `Con il paranco risparmi <strong class="text-blue-900">${fmtForce(savedForce, savedKg)}</strong> di sforzo rispetto alla carrucola fissa.`;
+
+                if (h > 0.01) {
+                    summaryRopeText.innerHTML = `Per sollevare il carico di <strong>${fmt(h, 2)} m</strong> devi tirare <strong class="text-amber-900">${fmt(extraRope, 2)} m in più</strong> di corda (${fmt(LBlock, 2)} m contro ${fmt(LFixed, 2)} m).`;
+                } else {
+                    summaryRopeText.innerHTML = `Muovi lo slider dell'altezza o premi <strong>Solleva</strong> per vedere quanta fune in più devi tirare con il paranco (sempre il doppio).`;
+                }
+
+                summaryWorkText.innerHTML = `In assenza di attrito, il lavoro speso è identico in entrambi i sistemi: <strong class="text-emerald-900">${fmt(work, 0)} J</strong>.`;
+
+                // Aggiorna testo pulsante animazione
+                updateAnimateButtonUI();
+            }
+
+            function updateAnimateButtonUI() {
+                if (state.isAnimating) {
+                    animateBtnText.textContent = 'Stop';
+                    animateIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"/>';
+                    animateBtn.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+                    animateBtn.classList.add('bg-amber-600', 'hover:bg-amber-700');
+                } else {
+                    animateBtn.classList.remove('bg-amber-600', 'hover:bg-amber-700');
+                    animateBtn.classList.add('bg-blue-600', 'hover:bg-blue-700');
+                    if (state.height >= 2.98) {
+                        animateBtnText.textContent = 'Abbassa';
+                        animateIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>';
+                    } else {
+                        animateBtnText.textContent = 'Solleva';
+                        animateIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/>';
+                    }
+                }
+            }
+
+            function animationLoop(timestamp) {
+                if (!state.isAnimating) return;
+                if (!lastTime) lastTime = timestamp;
+                const dt = (timestamp - lastTime) / 1000;
+                lastTime = timestamp;
+
+                const speed = 1.1; // metri al secondo
+                state.height += state.animDirection * speed * dt;
+
+                if (state.height >= 3) {
+                    state.height = 3;
+                    state.isAnimating = false;
+                } else if (state.height <= 0) {
+                    state.height = 0;
+                    state.isAnimating = false;
+                }
+
+                heightSlider.value = state.height.toFixed(2);
+                render();
+
+                if (state.isAnimating) {
+                    animFrameId = requestAnimationFrame(animationLoop);
+                }
+            }
+
+            function stopAnimation() {
+                state.isAnimating = false;
+                if (animFrameId) cancelAnimationFrame(animFrameId);
+                lastTime = 0;
+                updateAnimateButtonUI();
+            }
+
+            // Event listeners
+            massSlider.addEventListener('input', () => {
+                state.mass = parseInt(massSlider.value, 10);
+                massInput.value = state.mass;
+                render();
+            });
+
+            massInput.addEventListener('input', () => {
+                let val = parseInt(massInput.value, 10);
+                if (isNaN(val)) return;
+                val = Math.max(10, Math.min(200, val));
+                state.mass = val;
+                massSlider.value = val;
+                render();
+            });
+
+            massInput.addEventListener('blur', () => {
+                massInput.value = state.mass;
+            });
+
+            heightSlider.addEventListener('input', () => {
+                stopAnimation();
+                state.height = parseFloat(heightSlider.value);
+                render();
+            });
+
+            animateBtn.addEventListener('click', () => {
+                if (state.isAnimating) {
+                    stopAnimation();
+                } else {
+                    if (state.height >= 2.98) {
+                        state.animDirection = -1;
+                    } else {
+                        state.animDirection = 1;
+                    }
+                    state.isAnimating = true;
+                    lastTime = 0;
+                    updateAnimateButtonUI();
+                    animFrameId = requestAnimationFrame(animationLoop);
+                }
+            });
+
+            resetBtn.addEventListener('click', () => {
+                stopAnimation();
+                state.mass = 60;
+                state.height = 0;
+                massSlider.value = 60;
+                massInput.value = 60;
+                heightSlider.value = 0;
+                render();
+            });
+
+            toggleUnitsBtn.addEventListener('click', () => {
+                state.showBothUnits = !state.showBothUnits;
+                toggleUnitsBtn.textContent = state.showBothUnits ? 'Mostra: N e kg' : 'Mostra: solo N';
+                render();
+            });
+
+            // Primo render all'avvio
+            render();
+        })();
+    </script>
+</body>
+</html>
