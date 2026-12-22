@@ -784,11 +784,11 @@
                 blockRope3.setAttribute('y2', clampedHandY);
                 blockEffortGroup.setAttribute('transform', `translate(${bFixedRightX}, ${clampedHandY})`);
 
-                // Rotazione ruote fisicamente corretta: angolo = s / R (verso invertito per coerenza con la fune)
-                const mobileAngleDeg = -(h / rMeters) * (180 / Math.PI);
-                blockMobileWheelGroup.setAttribute('transform', `translate(${mCx}, ${mCy}) rotate(${mobileAngleDeg})`);
+                // Rotazione ruote fisicamente corretta: la mobile ruota in senso opposto alla fissa del paranco
+                const mobileAngleDeg = (h / rMeters) * (180 / Math.PI);
+                blockMobileWheelGroup.setAttribute('transform', `translate(${mCx}, ${mCy}) rotate(${-mobileAngleDeg})`);
 
-                const blockFixedAngleDeg = -(LBlock / rMeters) * (180 / Math.PI);
+                const blockFixedAngleDeg = (LBlock / rMeters) * (180 / Math.PI);
                 blockFixedWheelGroup.setAttribute('transform', `translate(${cx}, ${cy}) rotate(${blockFixedAngleDeg})`);
 
                 // Vettore F_r sul carico del paranco
