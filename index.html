@@ -677,8 +677,8 @@
                 const pxPerMeter = 24;
                 const dy = h * pxPerMeter;
 
-                // Carrucola fissa: posizione base carico Y = 299 (fondo cassa = 299 + 66 = 365 suolo)
-                const fixedLoadTopY = 299 - 12 - dy;
+                // Carrucola fissa: la cassa ha il fondo a y=70 (12+58) rispetto al gruppo, quindi per poggiare a y=365: 365 - 70 = 295
+                const fixedLoadTopY = 295 - dy;
                 fixedLoadGroup.setAttribute('transform', `translate(${fLeftX}, ${fixedLoadTopY})`);
                 fixedRopeLeft.setAttribute('y2', fixedLoadTopY);
 
