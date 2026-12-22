@@ -100,7 +100,7 @@
                     <input type="range" id="massSlider" min="1" max="100" step="1" value="60" class="w-full">
                     <div class="flex justify-between text-xs text-slate-400">
                         <span>1 kg</span>
-                        <span id="weightForceBadge" class="font-semibold text-slate-600">F<sub>r</sub> = 588,6 N</span>
+                        <span id="weightForceBadge" class="font-semibold text-slate-600">F<sub>R</sub> = 588,6 N</span>
                         <span>100 kg</span>
                     </div>
                 </div>
@@ -228,46 +228,33 @@
                             <line id="fixedBrLine" x1="194" y1="95" x2="230" y2="95" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="3,2"/>
                             <line id="fixedBmLine" x1="230" y1="95" x2="266" y2="95" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="3,2"/>
                             <circle cx="230" cy="95" r="4" fill="#0f172a"/>
-                            <text id="fixedBrText" x="195" y="83" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">bᵣ = 10 cm</text>
-                            <text id="fixedBmText" x="265" y="83" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">bₘ = 10 cm</text>
-                            <text id="fixedFulcrumText" x="230" y="50" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="0.85">Fulcro F</text>
+                            <text id="fixedBrText" x="195" y="83" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">b<tspan dy="2.5" font-size="8">R</tspan><tspan dy="-2.5">=10cm</tspan></text>
+                            <text id="fixedBmText" x="265" y="83" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">b<tspan dy="2.5" font-size="8">M</tspan><tspan dy="-2.5">=10cm</tspan></text>
+                            <text id="fixedFulcrumText" x="230" y="50" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="0.85">Fulcro</text>
                         </g>
 
-                        <!-- Indicazione visiva dei bracci (b_r = R, b_m = R) -->
-                        <g id="fixedArms">
-                            <line x1="194" y1="95" x2="230" y2="95" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="3,2"/>
-                            <line x1="230" y1="95" x2="266" y2="95" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="3,2"/>
-                            <circle cx="230" cy="95" r="4" fill="#0f172a"/>
-                            <text x="195" y="83" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">bᵣ = R</text>
-                            <text x="265" y="83" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">bₘ = R</text>
-                            <text x="230" y="55" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="0.85">Fulcro F</text>
+                        <!-- Carico Carrucola Fissa -->
+                        <g id="fixedLoadGroup" transform="translate(194, 287)">
+                            <path d="M 0 0 C -6 4 -6 10 0 12" fill="none" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+                            <rect x="-32" y="12" width="64" height="58" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+                            <text id="fixedLoadLabelMain" x="0" y="38" font-size="15" font-weight="800" fill="#991b1b" text-anchor="middle">60 kg</text>
+                            <text id="fixedLoadLabelSub" x="0" y="55" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">588,6 N</text>
                         </g>
 
-                        <!-- Carico (si sposta in base ad h) -->
-                        <g id="fixedLoadGroup" transform="translate(194, 280)">
-                            <!-- Gancio -->
-                            <path d="M 0 0 L 0 12" stroke="#475569" stroke-width="3"/>
-                            <!-- Cassa peso -->
-                            <rect x="-32" y="12" width="64" height="54" rx="6" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/>
-                            <rect x="-24" y="18" width="48" height="42" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
-                            <text id="fixedLoadLabelMain" x="0" y="38" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">60 kg</text>
-                            <text id="fixedLoadLabelSub" x="0" y="53" font-size="10.5" font-weight="600" fill="#dc2626" text-anchor="middle">588,6 N</text>
-                        </g>
-
-                        <!-- Vettore F_r (Forza resistente verso il basso) -->
+                        <!-- Vettore F_R (Forza resistente verso il basso) -->
                         <g id="fixedFrVector">
                             <line id="fixedFrLine" x1="150" y1="305" x2="150" y2="355" stroke="#dc2626" stroke-width="3.5" marker-end="url(#arrowRed)"/>
-                            <text id="fixedFrText" x="142" y="328" font-size="12" font-weight="800" fill="#dc2626" text-anchor="end">Fᵣ</text>
+                            <text id="fixedFrText" x="142" y="328" font-size="12" font-weight="800" fill="#dc2626" text-anchor="end">F<tspan dy="3" font-size="9">R</tspan></text>
                         </g>
 
-                        <!-- Impugnatura e Vettore F_m (Forza motrice verso il basso) -->
+                        <!-- Impugnatura e Vettore F_M (Forza motrice verso il basso) -->
                         <g id="fixedEffortGroup" transform="translate(266, 175)">
                             <!-- Anello / Mano -->
                             <circle cx="0" cy="0" r="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
                             <circle cx="0" cy="0" r="3" fill="#2563eb"/>
-                            <!-- Vettore F_m -->
+                            <!-- Vettore F_M -->
                             <line x1="0" y1="10" x2="0" y2="58" stroke="#2563eb" stroke-width="3.5" marker-end="url(#arrowBlue)"/>
-                            <text id="fixedFmText" x="12" y="38" font-size="12" font-weight="800" fill="#2563eb">Fₘ</text>
+                            <text id="fixedFmText" x="12" y="38" font-size="12" font-weight="800" fill="#2563eb">F<tspan dy="3" font-size="9">M</tspan></text>
                         </g>
 
                         <!-- Indicatore altezza sollevata h -->
@@ -288,7 +275,7 @@
                 <!-- Scheda dati Carrucola Fissa -->
                 <div class="p-5 grid grid-cols-2 gap-3 text-sm bg-white flex-1">
                     <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100">
-                        <div class="text-xs font-medium text-blue-700">Forza motrice (F<sub>m</sub> = F<sub>r</sub>)</div>
+                        <div class="text-xs font-medium text-blue-700">Forza motrice (F<sub>M</sub> = F<sub>R</sub>)</div>
                         <div id="fixedFmCard" class="text-base font-extrabold text-blue-900 mt-0.5">588,6 N</div>
                     </div>
                     <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
@@ -300,28 +287,31 @@
                         <div id="fixedRopeCard" class="text-base font-extrabold text-amber-900 mt-0.5">0,00 m</div>
                     </div>
                     <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-100">
-                        <div class="text-xs font-medium text-emerald-800">Lavoro speso (L = F<sub>r</sub> &middot; h)</div>
+                        <div class="text-xs font-medium text-emerald-800">Lavoro speso (L = F<sub>R</sub> &middot; h)</div>
                         <div id="fixedWorkCard" class="text-base font-extrabold text-emerald-900 mt-0.5">0 J</div>
                     </div>
                     <div class="p-3 rounded-xl bg-purple-50/60 border border-purple-100">
-                        <div class="text-xs font-medium text-purple-800">Bracci (b<sub>r</sub> / b<sub>m</sub>)</div>
+                        <div class="text-xs font-medium text-purple-800">Bracci (b<sub>R</sub> / b<sub>M</sub>)</div>
                         <div id="fixedArmsCard" class="text-sm font-extrabold text-purple-900 mt-0.5">10 cm / 10 cm</div>
                     </div>
                     <div class="p-3 rounded-xl bg-rose-50/60 border border-rose-100">
                         <div class="text-xs font-medium text-rose-800">Momento (M = F &middot; b)</div>
                         <div id="fixedTorqueCard" class="text-sm font-extrabold text-rose-900 mt-0.5">58,9 N&middot;m</div>
                     </div>
+                    <div class="col-span-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 text-center">
+                        Il braccio resistente <strong>b<sub>R</sub></strong> e il braccio motore <strong>b<sub>M</sub></strong> sono uguali al raggio <strong>R</strong> della carrucola.
+                    </div>
                 </div>
             </article>
 
             <!-- COLONNA DESTRA: Paranco Semplice (1 Fissa + 1 Mobile) -->
-            <article class="bg-white rounded-2xl border border-blue-200 shadow-sm overflow-hidden flex flex-col">
+            <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
                 <div class="px-5 py-4 bg-blue-50/60 border-b border-blue-100 flex items-center justify-between gap-2">
                     <div>
-                        <h2 class="text-lg font-bold text-slate-900">Paranco Semplice</h2>
-                        <p class="text-xs text-slate-600 font-medium">1 Fissa + 1 Mobile (Leva di 2° genere)</p>
+                        <h2 class="text-lg font-bold text-slate-900">Paranco Semplice (Fissa + Mobile)</h2>
+                        <p class="text-xs text-slate-500 font-medium">Leva di 2° genere &bull; Fulcro F sul bordo fisso della mobile</p>
                     </div>
-                    <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200 whitespace-nowrap">
+                    <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 whitespace-nowrap">
                         V = 2 &bull; Vantaggiosa
                     </span>
                 </div>
@@ -337,156 +327,143 @@
                         <line x1="40" y1="365" x2="420" y2="365" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6,4"/>
                         <text x="45" y="382" font-size="11" fill="#64748b" font-weight="600">Livello suolo (h = 0 m)</text>
 
-                        <!-- Ancoraggio fune fissa al soffitto -->
-                        <circle id="blockAnchorDot" cx="136" cy="30" r="5" fill="#334155"/>
-                        <rect id="blockAnchorRect" x="128" y="26" width="16" height="8" rx="2" fill="#475569"/>
+                        <!-- Ancoraggio fune sinistra al soffitto -->
+                        <rect id="blockAnchorRect" x="122" y="30" width="16" height="10" rx="2" fill="#475569"/>
+                        <circle id="blockAnchorDot" cx="130" cy="40" r="4" fill="#b45309"/>
 
                         <!-- Supporto carrucola fissa superiore -->
                         <path d="M 218 30 L 242 30 L 234 95 L 226 95 Z" fill="#64748b" stroke="#334155" stroke-width="1.5"/>
 
-                        <!-- Fune 1: dal soffitto scende al bordo sinistro della carrucola mobile -->
-                        <line id="blockRope1" x1="136" y1="30" x2="136" y2="255" stroke="#b45309" stroke-width="4.5" stroke-linecap="round"/>
+                        <!-- Funi verticali -->
+                        <line id="blockRope1" x1="130" y1="40" x2="130" y2="255" stroke="#b45309" stroke-width="4.5" stroke-linecap="round"/>
+                        <line id="blockRope2" x1="194" y1="255" x2="194" y2="95" stroke="#b45309" stroke-width="4.5" stroke-linecap="round"/>
+                        <line id="blockRope3" x1="266" y1="95" x2="266" y2="125" stroke="#b45309" stroke-width="4.5" stroke-linecap="round"/>
 
-                        <!-- Fune 2: dal bordo destro della carrucola mobile sale al bordo sinistro della carrucola fissa -->
-                        <line id="blockRope2" x1="198" y1="255" x2="198" y2="95" stroke="#b45309" stroke-width="4.5" stroke-linecap="round"/>
+                        <!-- Arco fune sulla carrucola fissa superiore -->
+                        <path id="blockFixedRopeArc" d="M 194 95 A 36 36 0 0 1 266 95" fill="none" stroke="#b45309" stroke-width="4.5"/>
 
-                        <!-- Fune 3 (lato motrice): dal bordo destro della carrucola fissa scende alla mano -->
-                        <line id="blockRope3" x1="262" y1="95" x2="262" y2="145" stroke="#b45309" stroke-width="4.5" stroke-linecap="round"/>
-
-                        <!-- Arco fune sopra carrucola fissa -->
-                        <path id="blockFixedRopeArc" d="M 198 95 A 32 32 0 0 1 262 95" fill="none" stroke="#b45309" stroke-width="4.5"/>
-
-                        <!-- Ruota fissa superiore (ruota!) -->
+                        <!-- Carrucola fissa superiore -->
                         <g id="blockFixedWheelGroup" transform="translate(230, 95)">
-                            <circle id="blockFixedWheelOuter" cx="0" cy="0" r="32" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>
-                            <circle id="blockFixedWheelInner" cx="0" cy="0" r="24" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
-                            <line id="blockFixedSpoke1" x1="-24" y1="0" x2="24" y2="0" stroke="#64748b" stroke-width="2.5"/>
-                            <line id="blockFixedSpoke2" x1="0" y1="-24" x2="0" y2="24" stroke="#64748b" stroke-width="2.5"/>
-                            <circle cx="0" cy="0" r="4.5" fill="#334155"/>
+                            <circle id="blockFixedWheelOuter" cx="0" cy="0" r="36" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>
+                            <circle id="blockFixedWheelInner" cx="0" cy="0" r="28" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+                            <line id="blockFixedSpoke1" x1="-28" y1="0" x2="28" y2="0" stroke="#64748b" stroke-width="2.5"/>
+                            <line id="blockFixedSpoke2" x1="0" y1="-28" x2="0" y2="28" stroke="#64748b" stroke-width="2.5"/>
+                            <circle cx="0" cy="0" r="5" fill="#334155"/>
                         </g>
 
-                        <!-- Gruppo Mobile (carrucola mobile + arco fune sotto + staffa + carico) -->
+                        <!-- Gruppo mobile (carrucola mobile + bracci + carico) -->
                         <g id="blockMobileAssembly" transform="translate(0, 0)">
-                            <!-- Arco fune sotto carrucola mobile -->
-                            <path id="blockMobileArc" d="M 136 255 A 31 31 0 0 0 198 255" fill="none" stroke="#b45309" stroke-width="4.5"/>
+                            <!-- Arco fune sotto la carrucola mobile -->
+                            <path id="blockMobileArc" d="M 130 255 A 32 32 0 0 0 194 255" fill="none" stroke="#b45309" stroke-width="4.5"/>
 
-                            <!-- Ruota mobile girevole -->
-                            <g id="blockMobileWheelGroup" transform="translate(167, 255)">
-                                <circle id="blockMobileWheelOuter" cx="0" cy="0" r="31" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
-                                <circle id="blockMobileWheelInner" cx="0" cy="0" r="23" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-                                <line id="blockMobileSpoke1" x1="-23" y1="0" x2="23" y2="0" stroke="#92400e" stroke-width="2.5"/>
-                                <line id="blockMobileSpoke2" x1="0" y1="-23" x2="0" y2="23" stroke="#92400e" stroke-width="2.5"/>
-                                <circle cx="0" cy="0" r="4.5" fill="#78350f"/>
+                            <!-- Ruota carrucola mobile -->
+                            <g id="blockMobileWheelGroup" transform="translate(162, 255)">
+                                <circle id="blockMobileWheelOuter" cx="0" cy="0" r="32" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>
+                                <circle id="blockMobileWheelInner" cx="0" cy="0" r="24" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+                                <line id="blockMobileSpoke1" x1="-24" y1="0" x2="24" y2="0" stroke="#64748b" stroke-width="2.5"/>
+                                <line id="blockMobileSpoke2" x1="0" y1="-24" x2="0" y2="24" stroke="#64748b" stroke-width="2.5"/>
+                                <circle cx="0" cy="0" r="5" fill="#334155"/>
                             </g>
 
-                            <!-- Staffa di sostegno del carico -->
-                            <line id="blockHangerLine" x1="167" y1="255" x2="167" y2="299" stroke="#334155" stroke-width="4"/>
+                            <!-- Staffa di sostegno carico -->
+                            <line id="blockHangerLine" x1="162" y1="255" x2="162" y2="299" stroke="#475569" stroke-width="3.5"/>
 
-                            <!-- Indicazione visiva dei bracci sulla carrucola mobile (b_r = R, b_m = 2R) -->
-                            <g id="blockArms">
-                                <line id="blockBmLine" x1="136" y1="255" x2="198" y2="255" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="3,2"/>
-                                <circle id="blockFulcrumDot" cx="136" cy="255" r="4" fill="#0f172a"/>
-                                <text id="blockFulcrumText" x="128" y="259" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="end">F</text>
-                                <text id="blockBrText" x="167" y="218" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">bᵣ = 10 cm</text>
-                                <text id="blockBmText" x="167" y="205" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">bₘ = 20 cm</text>
-                            </g>
+                            <!-- Bracci di leva (b_M = 2R, b_R = R) e Fulcro -->
+                            <line id="blockBmLine" x1="130" y1="255" x2="194" y2="255" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="3,2"/>
+                            <circle id="blockFulcrumDot" cx="130" cy="255" r="4.5" fill="#0f172a"/>
+                            <text id="blockFulcrumText" x="122" y="259" font-size="11" font-weight="700" fill="#0f172a" text-anchor="end">F</text>
+                            <text id="blockBrText" x="162" y="217" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">b<tspan dy="2.5" font-size="8">R</tspan><tspan dy="-2.5">=10cm</tspan></text>
+                            <text id="blockBmText" x="162" y="204" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">b<tspan dy="2.5" font-size="8">M</tspan><tspan dy="-2.5">=20cm</tspan></text>
 
                             <!-- Carico -->
-                            <g id="blockLoadBoxGroup" transform="translate(167, 299)">
-                                <rect x="-32" y="0" width="64" height="54" rx="6" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/>
-                                <rect x="-24" y="6" width="48" height="42" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
-                                <text id="blockLoadLabelMain" x="0" y="26" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">60 kg</text>
-                                <text id="blockLoadLabelSub" x="0" y="41" font-size="10.5" font-weight="600" fill="#dc2626" text-anchor="middle">588,6 N</text>
+                            <g id="blockLoadBoxGroup" transform="translate(162, 299)">
+                                <path d="M 0 0 C -6 4 -6 10 0 12" fill="none" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+                                <rect x="-32" y="12" width="64" height="54" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+                                <text id="blockLoadLabelMain" x="0" y="36" font-size="15" font-weight="800" fill="#991b1b" text-anchor="middle">60 kg</text>
+                                <text id="blockLoadLabelSub" x="0" y="52" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">588,6 N</text>
                             </g>
                         </g>
 
-                        <!-- Vettore F_r (Forza resistente verso il basso) -->
+                        <!-- Vettore F_R (Forza resistente verso il basso) -->
                         <g id="blockFrVector">
-                            <line id="blockFrLine" x1="123" y1="305" x2="123" y2="355" stroke="#dc2626" stroke-width="3.5" marker-end="url(#arrowRed)"/>
-                            <text id="blockFrText" x="115" y="328" font-size="12" font-weight="800" fill="#dc2626" text-anchor="end">Fᵣ</text>
+                            <line id="blockFrLine" x1="118" y1="307" x2="118" y2="351" stroke="#dc2626" stroke-width="3.5" marker-end="url(#arrowRed)"/>
+                            <text id="blockFrText" x="110" y="331" font-size="12" font-weight="800" fill="#dc2626" text-anchor="end">F<tspan dy="3" font-size="9">R</tspan></text>
                         </g>
 
-                        <!-- Impugnatura e Vettore F_m (Forza motrice DIMEZZATA) -->
-                        <g id="blockEffortGroup" transform="translate(262, 145)">
+                        <!-- Impugnatura e Vettore F_M (Forza motrice verso il basso) -->
+                        <g id="blockEffortGroup" transform="translate(266, 125)">
                             <circle cx="0" cy="0" r="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
                             <circle cx="0" cy="0" r="3" fill="#2563eb"/>
-                            <!-- Freccia più corta della metà rispetto alla carrucola fissa! -->
-                            <line x1="0" y1="10" x2="0" y2="36" stroke="#2563eb" stroke-width="3.5" marker-end="url(#arrowBlue)"/>
-                            <text id="blockFmText" x="12" y="28" font-size="12" font-weight="800" fill="#2563eb">Fₘ = Fᵣ/2</text>
+                            <line x1="0" y1="10" x2="0" y2="52" stroke="#2563eb" stroke-width="3.5" marker-end="url(#arrowBlue)"/>
+                            <text x="12" y="34" font-size="12" font-weight="800" fill="#2563eb">F<tspan dy="3" font-size="9">M</tspan></text>
                         </g>
 
                         <!-- Indicatore altezza sollevata h -->
                         <g id="blockHeightGuide" opacity="0">
-                            <line x1="88" y1="365" x2="88" y2="365" stroke="#d97706" stroke-width="2" marker-start="url(#arrowAmber)" marker-end="url(#arrowAmber)"/>
-                            <text id="blockHeightText" x="82" y="350" font-size="11" font-weight="700" fill="#d97706" text-anchor="end">h = 0 m</text>
+                            <line x1="65" y1="365" x2="65" y2="365" stroke="#d97706" stroke-width="2" marker-start="url(#arrowAmber)" marker-end="url(#arrowAmber)"/>
+                            <text id="blockHeightText" x="58" y="350" font-size="11" font-weight="700" fill="#d97706" text-anchor="end">h = 0 m</text>
                         </g>
 
-                        <!-- Indicatore fune tirata L = 2h -->
+                        <!-- Indicatore fune tirata s -->
                         <g id="blockPullGuide" opacity="0">
-                            <line x1="335" y1="145" x2="335" y2="145" stroke="#2563eb" stroke-width="2" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
-                            <text id="blockPullText" x="343" y="145" font-size="11" font-weight="700" fill="#2563eb">L = 0 m</text>
+                            <line x1="339" y1="125" x2="339" y2="125" stroke="#2563eb" stroke-width="2" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
+                            <text id="blockPullText" x="347" y="125" font-size="11" font-weight="700" fill="#2563eb">s = 0 m</text>
                         </g>
                     </svg>
                 </div>
 
                 <!-- Scheda dati Paranco Semplice -->
                 <div class="p-5 grid grid-cols-2 gap-3 text-sm bg-white flex-1">
-                    <div class="p-3 rounded-xl bg-blue-50 border border-blue-200">
-                        <div class="text-xs font-medium text-blue-700">Forza motrice (F<sub>m</sub> = F<sub>r</sub> / 2)</div>
+                    <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100">
+                        <div class="text-xs font-medium text-blue-700">Forza motrice (F<sub>M</sub> = F<sub>R</sub> / 2)</div>
                         <div id="blockFmCard" class="text-base font-extrabold text-blue-900 mt-0.5">294,3 N</div>
                     </div>
-                    <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
-                        <div class="text-xs font-medium text-amber-800">Vantaggio meccanico</div>
-                        <div class="text-base font-extrabold text-amber-900 mt-0.5">V = 2 <span class="text-xs font-semibold text-amber-700">(Vantaggiosa)</span></div>
+                    <div class="p-3 rounded-xl bg-blue-50/40 border border-blue-200">
+                        <div class="text-xs font-medium text-blue-700">Vantaggio meccanico</div>
+                        <div class="text-base font-extrabold text-blue-900 mt-0.5">V = 2 <span class="text-xs font-semibold text-blue-600">(Vantagg.)</span></div>
                     </div>
                     <div class="p-3 rounded-xl bg-amber-50/60 border border-amber-100">
-                        <div class="text-xs font-medium text-amber-800">Fune da tirare (s = 2 &middot; h)</div>
+                        <div class="text-xs font-medium text-amber-800">Fune da tirare (s = 2h)</div>
                         <div id="blockRopeCard" class="text-base font-extrabold text-amber-900 mt-0.5">0,00 m</div>
                     </div>
                     <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-100">
-                        <div class="text-xs font-medium text-emerald-800">Lavoro speso (L = F<sub>r</sub> &middot; h)</div>
+                        <div class="text-xs font-medium text-emerald-800">Lavoro speso (L = F<sub>M</sub> &middot; 2h)</div>
                         <div id="blockWorkCard" class="text-base font-extrabold text-emerald-900 mt-0.5">0 J</div>
                     </div>
                     <div class="p-3 rounded-xl bg-purple-50/60 border border-purple-100">
-                        <div class="text-xs font-medium text-purple-800">Bracci (b<sub>r</sub> / b<sub>m</sub>)</div>
+                        <div class="text-xs font-medium text-purple-800">Bracci (b<sub>R</sub> / b<sub>M</sub>)</div>
                         <div id="blockArmsCard" class="text-sm font-extrabold text-purple-900 mt-0.5">10 cm / 20 cm</div>
                     </div>
                     <div class="p-3 rounded-xl bg-rose-50/60 border border-rose-100">
-                        <div class="text-xs font-medium text-rose-800">Momento (M = F &middot; b)</div>
+                        <div class="text-xs font-medium text-rose-800">Momento (M = F<sub>M</sub> &middot; 2R)</div>
                         <div id="blockTorqueCard" class="text-sm font-extrabold text-rose-900 mt-0.5">58,9 N&middot;m</div>
+                    </div>
+                    <div class="col-span-2 p-2.5 rounded-xl bg-blue-50/40 border border-blue-100 text-xs text-slate-600 text-center">
+                        Il braccio motore <strong>b<sub>M</sub></strong> è il doppio del braccio resistente <strong>b<sub>R</sub></strong> (b<sub>M</sub> = 2R, b<sub>R</sub> = R).
                     </div>
                 </div>
             </article>
 
         </section>
 
-        <!-- Sezione di confronto rapido dinamico -->
+        <!-- Riepilogo comparativo -->
         <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                Confronto rapido in tempo reale
+            <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                Riepilogo del confronto in tempo reale
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <!-- Risparmio di forza -->
-                <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200">
-                    <div class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">Risparmio di forza</div>
-                    <p id="summaryForceText" class="text-sm text-slate-800 leading-relaxed">
-                        Con il paranco risparmi <strong class="text-blue-900">294,3 N (30,0 kg)</strong> di sforzo rispetto alla carrucola fissa.
-                    </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-100">
+                    <div class="font-bold text-blue-900 mb-1">Risparmio di forza</div>
+                    <p id="summaryForceText" class="text-slate-700 leading-relaxed"></p>
                 </div>
-                <!-- Compromesso sulla corda -->
-                <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
-                    <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">Prezzo in lunghezza fune</div>
-                    <p id="summaryRopeText" class="text-sm text-slate-800 leading-relaxed">
-                        Muovi il cursore dell'altezza per vedere quanta fune in più devi tirare con il paranco.
-                    </p>
+                <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-100">
+                    <div class="font-bold text-amber-900 mb-1">Compromesso sulla fune</div>
+                    <p id="summaryRopeText" class="text-slate-700 leading-relaxed"></p>
                 </div>
-                <!-- Conservazione del lavoro -->
-                <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
-                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">Conservazione del lavoro</div>
-                    <p id="summaryWorkText" class="text-sm text-slate-800 leading-relaxed">
-                        In assenza di attrito, il lavoro speso è identico in entrambi i sistemi: <strong class="text-emerald-900">0 J</strong>.
-                    </p>
+                <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-100">
+                    <div class="font-bold text-emerald-900 mb-1">Conservazione del lavoro</div>
+                    <p id="summaryWorkText" class="text-slate-700 leading-relaxed"></p>
                 </div>
             </div>
         </section>
@@ -643,7 +620,7 @@
                 const diagPx = rInnerPx * 0.707;
 
                 // Aggiorna label badge controlli
-                weightForceBadge.innerHTML = `F<sub>r</sub> = ${fmt(Fr, 1)} N`;
+                weightForceBadge.innerHTML = `F<sub>R</sub> = ${fmt(Fr, 1)} N`;
                 heightValueDisplay.textContent = `${fmt(h, 2)} m`;
                 radiusValueDisplay.textContent = `${rCm} cm`;
 
@@ -690,10 +667,10 @@
                 fixedBmLine.setAttribute('x1', cx); fixedBmLine.setAttribute('x2', fRightX);
                 fixedBrText.setAttribute('x', fLeftX - 18);
                 fixedBrText.setAttribute('y', cy - rPx + 8);
-                fixedBrText.textContent = `bᵣ=${rCm}cm`;
+                fixedBrText.innerHTML = `b<tspan dy="2.5" font-size="8">R</tspan><tspan dy="-2.5">=${rCm}cm</tspan>`;
                 fixedBmText.setAttribute('x', fRightX + 20);
                 fixedBmText.setAttribute('y', cy - rPx + 8);
-                fixedBmText.textContent = `bₘ=${rCm}cm`;
+                fixedBmText.innerHTML = `b<tspan dy="2.5" font-size="8">M</tspan><tspan dy="-2.5">=${rCm}cm</tspan>`;
                 fixedFulcrumText.setAttribute('y', Math.max(46, cy - rPx - 8));
 
                 // Escursione massima visiva del carico: 120 px (da 0m a 5m -> 24 px/m)
@@ -788,10 +765,10 @@
                 blockFulcrumText.setAttribute('x', mLeftX - 8);
                 blockBrText.setAttribute('x', mCx);
                 blockBrText.setAttribute('y', mCy - rPx - 6);
-                blockBrText.textContent = `bᵣ=${rCm}cm`;
+                blockBrText.innerHTML = `b<tspan dy="2.5" font-size="8">R</tspan><tspan dy="-2.5">=${rCm}cm</tspan>`;
                 blockBmText.setAttribute('x', mCx);
                 blockBmText.setAttribute('y', mCy - rPx - 19);
-                blockBmText.textContent = `bₘ=${rCm * 2}cm`;
+                blockBmText.innerHTML = `b<tspan dy="2.5" font-size="8">M</tspan><tspan dy="-2.5">=${rCm * 2}cm</tspan>`;
 
                 // Carrucola mobile sale di dy
                 const mobileShiftY = -dy;
@@ -807,11 +784,11 @@
                 blockRope3.setAttribute('y2', clampedHandY);
                 blockEffortGroup.setAttribute('transform', `translate(${bFixedRightX}, ${clampedHandY})`);
 
-                // Rotazione ruote fisicamente corretta: angolo = s / R
-                const mobileAngleDeg = (h / rMeters) * (180 / Math.PI);
+                // Rotazione ruote fisicamente corretta: angolo = s / R (verso invertito per coerenza con la fune)
+                const mobileAngleDeg = -(h / rMeters) * (180 / Math.PI);
                 blockMobileWheelGroup.setAttribute('transform', `translate(${mCx}, ${mCy}) rotate(${mobileAngleDeg})`);
 
-                const blockFixedAngleDeg = (LBlock / rMeters) * (180 / Math.PI);
+                const blockFixedAngleDeg = -(LBlock / rMeters) * (180 / Math.PI);
                 blockFixedWheelGroup.setAttribute('transform', `translate(${cx}, ${cy}) rotate(${blockFixedAngleDeg})`);
 
                 // Vettore F_r sul carico del paranco
